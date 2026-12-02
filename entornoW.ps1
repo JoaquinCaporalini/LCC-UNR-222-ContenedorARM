@@ -1,4 +1,4 @@
-# Script para configurar el entorno de ARM en Windows (PowerShell)
+﻿# Script para configurar el entorno de ARM en Windows (PowerShell)
 #
 
 $CONTENEDOR = "2611b"

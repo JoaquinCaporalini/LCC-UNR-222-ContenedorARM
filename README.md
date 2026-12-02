@@ -44,7 +44,7 @@ El script `entorno.sh` prepara y lanza el contenedor de trabajo montando tu carp
 
 1. Comprueba que la arquitectura del host sea `x86_64` (`uname -m`).
 2. Verifica que `docker` esté instalado.
-3. Busca la imagen local `joaquincaporalini/arquitectura:2611b`. Si no existe, la descarga de Docker Hub.
+3. Busca la imagen local `joaquincaporalini/arquitectura:2611b`. Si no existe, la descarga de [Docker Hub](https://hub.docker.com/r/joaquincaporalini/arquitectura/tags).
 4. Lanza una sesión interactiva de `bash` dentro del contenedor, ubicado en `/workspace`.
 
 ---
@@ -138,7 +138,7 @@ Docker **no virtualiza** un procesador ni un sistema operativo completo: el cont
 
 ## Cómo está construida la imagen
 
-La imagen `joaquincaporalini/arquitectura:2611b` se define en [`Dockerfile`](https://github.com/JoaquinCaporalini/LCC-UNR-222-ContenedorARM/blob/build/Dockerfile) y se construye en las siguientes etapas:
+La imagen `joaquincaporalini/arquitectura:2611b` se define en [`Dockerfile`](https://github.com/JoaquinCaporalini/LCC-UNR-222-ContenedorARM/blob/Build/Dockerfile) y se construye en las siguientes etapas:
 
 1. **Imagen base:**
    ```dockerfile
