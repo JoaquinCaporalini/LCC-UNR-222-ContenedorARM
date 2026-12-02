@@ -2,7 +2,7 @@
 # Script para configurar el entorno de ARM
 #
 
-CONTENEDOR=2611
+CONTENEDOR=2611b
 
 
 # bandera "-h"
@@ -33,7 +33,8 @@ fi
 
 if ! docker image inspect joaquincaporalini/arquitectura:"$CONTENEDOR" > /dev/null 2>&1; then
     echo "La imagen joaquincaporalini/arquitectura:"$CONTENEDOR" no existe, se va a descargar"
-    docker build -t joaquincaporalini/arquitectura:"$CONTENEDOR" .
+    # docker build -t joaquincaporalini/arquitectura:"$CONTENEDOR" .
+    docker pull joaquincaporalini/arquitectura:"$CONTENEDOR"
 else
     echo "Entorno listo para usar"
 fi
@@ -44,4 +45,4 @@ else
     RUTA=$1
 fi
 
-docker run -it --rm --name arquitectura -v $RUTA:/workspace -h arquitectura joaquincaporalini/arquitectura:"$CONTENEDOR"
+docker run -it --rm --name arquitectura -u $(id -u):$(id -g) -v $RUTA:/workspace -h arquitectura joaquincaporalini/arquitectura:"$CONTENEDOR"
