@@ -6,8 +6,9 @@ RUN apt-get install -y gcc make gdb valgrind gcc-arm-linux-gnueabi qemu-user-sta
 
 COPY --chmod=755 debugg /usr/local/bin/debugg
 
-RUN echo 'alias gdb-arm="gdb-multiarch --eval-command=\"target remote localhost:1234\""' >> ~/.bashrc && \
-    echo 'alias gcc-arm="arm-linux-gnueabi-gcc -static"' >> ~/.bashrc
+RUN echo 'alias gdb-arm="gdb-multiarch --eval-command=\"target remote localhost:1234\""' >> /etc/bash.bashrc && \
+    echo 'alias gcc-arm="arm-linux-gnueabi-gcc -static"' >> /etc/bash.bashrc && \
+    echo 'PS1="alumno@\h:\w\$ "' >> /etc/bash.bashrc
 
 WORKDIR /workspace
 
